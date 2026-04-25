@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h2>EmotionLogix</h2>
+            </div>
+            <ul class="navbar-nav">
+                <li><a href="{{ url_for('emotion_detection') }}">Emotion Detection</a></li>
+                <li><a href="{{ url_for('biodata') }}">Biodata</a></li>
+                <li><a href="{{ url_for('account') }}">Account</a></li>
+                <li><a href="{{ url_for('summary') }}">Summary</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+            <h2>Welcome to the Dashboard!</h2>
+            <p class="subtitle">Track and manage your emotions with ease.</p>
+
+            <!-- Website Details -->
+            <div class="website-details">
+                <h3>About This Website</h3>
+                <p>
+                    This website helps you track and analyze your emotions over time. 
+                    Use the <strong>Emotion Detection</strong> feature to detect your current emotion, 
+                    view your <strong>Biodata</strong> to manage personal details, and Weekly check the 
+                    <strong>Summary</strong> to see your emotional trends.
+                </p>
+                <p>
+                    You can also update your account settings and logout securely.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Summary</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='summary.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="summary-container">
+        <h2>Weekly Summary</h2>
+
+        <!-- Emotion Statistics -->
+        <div class="statistics-section">
+            <h3>Emotion Percentages</h3>
+            <div class="chart-container">
+                <canvas id="emotionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Most Frequent Emotion -->
+        <div class="statistics-section">
+            <h3>Most Frequent Emotion</h3>
+            <p id="mostFrequentEmotion" class="emotion-highlight">{{ most_frequent_emotion | capitalize }}</p>
+        </div>
+
+        <!-- Total Detections -->
+        <div class="statistics-section">
+            <h3>Total Detections</h3>
+            <p id="totalDetections" class="detections-count">{{ total_detections }}</p>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="btn-back">Back to Dashboard</a>
+    </div>
+
+    <script>
+        let ctx = document.getElementById('emotionChart').getContext('2d');
+        let emotionChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Happy', 'Sad', 'Angry', 'Neutral', 'Disgust', 'Fear', 'Surprise'],
+                datasets: [{
+                    label: 'Emotion Percentages',
+                    data: [
+                        {{ emotion_percentages['happy'] | default(0) | round(2) }},
+                        {{ emotion_percentages['sad'] | default(0) | round(2) }},
+                        {{ emotion_percentages['angry'] | default(0) | round(2) }},
+                        {{ emotion_percentages['neutral'] | default(0) | round(2) }},
+                        {{ emotion_percentages['disgust'] | default(0) | round(2) }},
+                        {{ emotion_percentages['fear'] | default(0) | round(2) }},
+                        {{ emotion_percentages['surprise'] | default(0) | round(2) }}
+                    ],
+                    backgroundColor: [
+                        'rgba(75, 192, 192, 0.6)', 
+                        'rgba(255, 99, 132, 0.6)', 
+                        'rgba(255, 159, 64, 0.6)', 
+                        'rgba(153, 102, 255, 0.6)',
+                        'rgba(54, 162, 235, 0.6)', 
+                        'rgba(255, 205, 86, 0.6)', 
+                        'rgba(201, 203, 207, 0.6)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

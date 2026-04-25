@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='emotion.css') }}">
+</head>
+<body>
+    <div class="emotion-detection-container">
+        
+        <!-- Left Side - Camera & Upload Section -->
+        <div class="camera-box">
+            <h2>Emotion Detection</h2>
+
+            <!-- Camera & Captured Image Box -->
+            <div class="video-container">
+                <video id="video" autoplay></video>
+                <img id="photo-preview" src="#" alt="Captured Photo" style="display: none;">
+            </div>
+
+            <!-- Buttons for Camera & File Upload -->
+            <div class="button-container">
+                <button id="open-camera">Open Camera</button>
+                <button id="capture-photo" disabled>Capture</button>
+                <input type="file" id="file-input" accept="image/*">
+                <button id="submit-photo" disabled>Submit</button>
+            </div>
+        </div>
+
+        <!-- Right Side - Emotion Results Table -->
+        <div class="emotion-results">
+            <h3>Detected Emotions</h3>
+            <table class="emotion-table">
+                <thead>
+                    <tr>
+                        <th>Emotion</th>
+                        <th>Percentage (%)</th>
+                    </tr>
+                </thead>
+                <tbody id="emotion-table-body">
+                    <tr><td colspan="2">No results yet</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Back to Dashboard Button -->
+    <div class="dashboard-btn-container">
+        <a href="{{ url_for('dashboard') }}" class="btn-back">Back to Dashboard</a>
+    </div>
+
+    <!-- JavaScript for Camera & Emotion Detection -->
+    <script>
+        // Elements
+        const openCameraBtn = document.getElementById('open-camera');
+        const capturePhotoBtn = document.getElementById('capture-photo');
+        const fileInput = document.getElementById('file-input');
+        const submitPhotoBtn = document.getElementById('submit-photo');
+        const video = document.getElementById('video');
+        const photoPreview = document.getElementById('photo-preview');
+        const canvas = document.createElement('canvas');
+        const emotionTableBody = document.getElementById('emotion-table-body');
+        let stream = null;
+        let capturedImage = null;
+
+        // Open Camera
+        openCameraBtn.addEventListener('click', async () => {
+            try {
+                // Clear previous results
+                emotionTableBody.innerHTML = '<tr><td colspan="2">No results yet</td></tr>';
+                photoPreview.style.display = 'none';
+                video.style.display = 'block';
+
+                // Stop previous camera stream if open
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                }
+
+                // Start new camera stream
+                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+                capturePhotoBtn.disabled = false;
+                fileInput.value = ''; // Clear file input if camera is used
+            } catch (error) {
+                alert('Error accessing camera: ' + error.message);
+            }
+        });
+
+        // Capture Photo
+        capturePhotoBtn.addEventListener('click', () => {
+            if (!stream) {
+                alert('Camera is not open.');
+                return;
+            }
+
+            const context = canvas.getContext('2d');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            capturedImage = canvas.toDataURL('image/png'); // Store image data
+            photoPreview.src = capturedImage;
+            photoPreview.style.display = 'block';
+
+            // Hide the video and show the captured image in the same box
+            video.style.display = 'none';
+            submitPhotoBtn.disabled = false;
+
+            // Stop the camera stream after capturing
+            stream.getTracks().forEach(track => track.stop());
+        });
+
+        // When User Chooses an Image
+        fileInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    capturedImage = e.target.result; // Store selected image
+                    photoPreview.src = capturedImage;
+                    photoPreview.style.display = 'block';
+                    video.style.display = 'none'; // Hide camera
+                    capturePhotoBtn.disabled = true; // Disable capture button if choosing file
+                    submitPhotoBtn.disabled = false; // Enable submit button
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Submit Image for Emotion Detection
+        submitPhotoBtn.addEventListener('click', () => {
+        if (!capturedImage) {
+            alert('No image captured or selected.');
+            return;
+        }
+
+        fetch('/detect_emotion', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ image: capturedImage })  // Send captured image as Base64 string
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                updateEmotionTable(data.results);
+            } else {
+                alert("Failed to detect emotions: " + data.message);
+            }
+        })
+        .catch(error => {
+            alert('Error detecting emotions.');
+            console.error(error);
+        });
+    });
+
+
+
+        // Function to Update the Emotion Table
+        function updateEmotionTable(emotions) {
+            emotionTableBody.innerHTML = "";  // Clear previous results
+
+            for (const [emotion, percentage] of Object.entries(emotions)) {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td>${emotion}</td><td>${percentage.toFixed(2)}%</td>`;
+                emotionTableBody.appendChild(row);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+/* General Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Biodata Container */
+.biodata-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+}
+
+.biodata-container h2 {
+    margin-bottom: 1.5rem;
+    color: #6a11cb;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+/* Profile Section */
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.profile-pic {
+    text-align: center;
+}
+
+.profile-pic img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #6a11cb;
+    margin-bottom: 1rem;
+}
+
+.profile-pic form {
+    margin-top: 1rem;
+}
+
+.profile-pic input[type="file"] {
+    margin-bottom: 0.5rem;
+}
+
+.profile-pic button {
+    padding: 0.5rem 1rem;
+    background: #6a11cb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.profile-pic button:hover {
+    background: #2575fc;
+}
+
+/* Biodata Details */
+.biodata-details {
+    text-align: left;
+    flex-grow: 1;
+}
+
+.biodata-details p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: #555;
+}
+
+.biodata-details strong {
+    color: #6a11cb;
+}
+
+.biodata-details button {
+    margin-left: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    background: #6a11cb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.biodata-details button:hover {
+    background: #2575fc;
+}
+
+/* Back Button */
+.btn-back {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: #6a11cb;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.btn-back:hover {
+    background: #2575fc;
+}

@@ -1,0 +1,124 @@
+/* General Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Wrapper for Emotion Section */
+.emotion-wrapper {
+    display: flex;
+    flex-direction: column; /* Stacks the container and button */
+    align-items: center;
+    width: 100%;
+}
+
+/* Emotion Detection Container */
+.emotion-detection-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Left Side - Camera Box */
+.camera-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Camera & Captured Image Box */
+.video-container {
+    width: 100%;
+    max-width: 400px;
+    height: 280px;
+    background: #f0f0f0;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Video and Captured Image */
+video, #photo-preview {
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    display: none;
+}
+
+/* Buttons in a Row */
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin-top: 15px;
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* File Input Styling */
+input[type="file"] {
+    display: block;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    background: none;
+}
+
+/* Submit Button */
+button {
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    background: #6a11cb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* Back to Dashboard Button */
+.dashboard-btn-container {
+    width: 100%;
+    display: flex;
+    justify-content: center; /* Centers the button */
+    align-items: center;
+    margin-top: 20px;
+    flex-direction: column; /* Stacks it below the container */
+}
+
+.btn-back {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #6a11cb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+
+.btn-back:hover {
+    background: #2575fc;
+}

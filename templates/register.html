@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-box">
+            <h2>Create Your Account</h2>
+            <p class="subtitle">Join us to get started</p>
+            <form method="POST" action="{{ url_for('register') }}">
+                {{ form.hidden_tag() }}
+                <div class="form-grid">
+                    <div class="form-group">
+                        {{ form.fname.label }}
+                        {{ form.fname(size=20, class="form-control", placeholder="First Name") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.middle_name.label }}
+                        {{ form.middle_name(size=20, class="form-control", placeholder="Middle Name") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.lname.label }}
+                        {{ form.lname(size=20, class="form-control", placeholder="Last Name") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.email.label }}
+                        {{ form.email(size=20, class="form-control", placeholder="Email Address") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.dob.label }}
+                        {{ form.dob(size=20, class="form-control", placeholder="Date of Birth") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.profession.label }}
+                        {{ form.profession(size=20, class="form-control", placeholder="Profession") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.weight.label }}
+                        {{ form.weight(size=20, class="form-control", placeholder="Weight (kg)") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.height.label }}
+                        {{ form.height(size=20, class="form-control", placeholder="Height (cm)") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.phone_number.label }}
+                        {{ form.phone_number(size=20, class="form-control", placeholder="Phone Number") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.password.label }}
+                        {{ form.password(size=20, class="form-control", placeholder="Password") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.confirm_password.label }}
+                        {{ form.confirm_password(size=20, class="form-control", placeholder="Confirm Password") }}
+                    </div>
+                </div>
+                <div class="form-group">
+                    {{ form.submit(class="btn-register") }}
+                </div>
+            </form>
+            <p class="login-link">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+        </div>
+    </div>
+</body>
+</html>

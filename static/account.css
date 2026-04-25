@@ -1,0 +1,194 @@
+/* General Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Account Container */
+.account-container {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+.account-container h2 {
+    margin-bottom: 1rem;
+    color: #6a11cb;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Form Sections */
+.form-section {
+    width: 100%;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: rgba(240, 240, 240, 0.9);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.form-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Form Headings */
+.form-section h3 {
+    margin-bottom: 1rem;
+    color: #6a11cb;
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Form Group */
+.form-group {
+    margin-bottom: 1.2rem;
+    text-align: left;
+    width: 100%;
+    position: relative;
+}
+
+/* Form Labels */
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #444;
+    font-size: 1rem;
+}
+
+/* Form Input Fields */
+.form-control {
+    width: calc(100% - 10px);
+    padding: 0.75rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.form-control:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 10px rgba(106, 17, 203, 0.3);
+    outline: none;
+}
+
+/* Buttons */
+.btn-submit, .btn-delete, .btn-back {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Submit Button */
+.btn-submit {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: white;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(90deg, #2575fc, #6a11cb);
+    transform: translateY(-3px);
+}
+
+/* Delete Account Section */
+.delete-account-section {
+    width: 100%;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: rgba(255, 77, 77, 0.1);
+    border: 2px solid #ff4d4d;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.warning-text {
+    color: #ff4d4d;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Delete Button */
+.btn-delete {
+    background: linear-gradient(90deg, #ff4d4d, #d43f3f);
+    color: white;
+}
+
+.btn-delete:hover {
+    background: linear-gradient(90deg, #d43f3f, #ff4d4d);
+    transform: translateY(-3px);
+}
+
+/* Back Button */
+.btn-back {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: white;
+    margin-top: 1rem;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-back:hover {
+    background: linear-gradient(90deg, #2575fc, #6a11cb);
+    transform: translateY(-3px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .account-container {
+        padding: 2rem;
+        max-width: 90%;
+    }
+
+    .form-section {
+        padding: 1rem;
+    }
+
+    .btn-submit, .btn-delete, .btn-back {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+}

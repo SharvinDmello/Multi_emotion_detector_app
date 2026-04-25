@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='biodata.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="biodata-container">
+        <h2>Your Biodata</h2>
+        {% if biodata %}
+            <div class="profile-section">
+                <!-- Profile Picture -->
+                <div class="profile-pic">
+                    {% if biodata.profile_pic %}
+                        <img src="{{ url_for('static', filename='uploads/' + biodata.profile_pic) }}" alt="Profile Picture">
+                    {% else %}
+                        <img src="{{ url_for('static', filename='default-profile.png') }}" alt="Default Profile Picture">
+                    {% endif %}
+                    <form method="POST" action="{{ url_for('upload_profile_pic') }}" enctype="multipart/form-data">
+                        <input type="file" name="profile_pic" accept="image/*">
+                        <button type="submit">Upload</button>
+                    </form>
+                </div>
+
+                <!-- Biodata Details -->
+                <div class="biodata-details">
+                    <p><strong>First Name:</strong> {{ biodata.fname }}</p>
+                    <p><strong>Middle Name:</strong> {{ biodata.middle_name }}</p>
+                    <p><strong>Last Name:</strong> {{ biodata.lname }}</p>
+                    <p><strong>Email:</strong> {{ user.email }}</p>
+                    <p><strong>Date of Birth:</strong> {{ biodata.dob }}</p>
+                    <p><strong>Profession:</strong> <span id="profession">{{ biodata.profession }}</span> <button onclick="editField('profession')">Edit</button></p>
+                    <p><strong>Weight:</strong> <span id="weight">{{ biodata.weight }}</span> kg <button onclick="editField('weight')">Edit</button></p>
+                    <p><strong>Height:</strong> <span id="height">{{ biodata.height }}</span> cm <button onclick="editField('height')">Edit</button></p>
+                    <p><strong>Phone Number:</strong> <span id="phone_number">{{ biodata.phone_number }}</span> <button onclick="editField('phone_number')">Edit</button></p>
+                </div>
+            </div>
+        {% else %}
+            <p>No biodata found.</p>
+        {% endif %}
+        <a href="{{ url_for('dashboard') }}" class="btn-back">Back to Dashboard</a>
+    </div>
+
+    <!-- JavaScript for Editing Fields -->
+    <script>
+        function editField(fieldId) {
+            const field = document.getElementById(fieldId);
+            const currentValue = field.innerText;
+            const newValue = prompt(`Enter new ${fieldId.replace('_', ' ')}:`, currentValue);
+
+            if (newValue !== null && newValue !== currentValue) {
+                // Send the updated value to the server
+                fetch(`/update_biodata/${fieldId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ value: newValue }),
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        field.innerText = newValue;
+                        alert('Updated successfully!');
+                    } else {
+                        alert('Failed to update.');
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
