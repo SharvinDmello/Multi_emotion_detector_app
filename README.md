@@ -42,7 +42,7 @@ A comprehensive emotion detection system built with Flask, SQLAlchemy, and Tenso
 
 3. **Install dependencies**:
    ```bash
-   pip install flask flask-sqlalchemy flask-migrate flask-wtf wtforms werkzeug pillow opencv-python numpy tensorflow python-dotenv
+   pip install -r requirements.txt
    ```
 
 4. **Configure Environment Variables**:
@@ -51,10 +51,15 @@ A comprehensive emotion detection system built with Flask, SQLAlchemy, and Tenso
    cp .env.example .env
    ```
    Edit `.env`:
-   - `SECRET_KEY`: A secure random string for Flask sessions.
-   - `DATABASE_URL`: Your database connection string (defaults to SQLite).
+   - `SECRET_KEY`: Required. Generate one with `python -c "import secrets; print(secrets.token_hex(32))"`.
+   - `DATABASE_URL`: Your database connection string (defaults to SQLite). For PostgreSQL, also `pip install psycopg2-binary`.
+   - `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM`: SMTP server for password reset codes. If `MAIL_HOST` is empty, codes are printed in the server console.
+   - `FLASK_DEBUG`: Set to `1` for local development only.
 
-5. **Initialize the Database**:
+5. **Add the trained model**:
+   Put `emotion_detection_model.h5` in the project root. It is not included in this repository; to create it, run `model.ipynb` with the training images in `Datastet/train` and `Datastet/test`, one subfolder per emotion. Without it the site runs, but emotion detection is disabled.
+
+6. **Initialize the Database**:
    ```bash
    flask db init
    flask db migrate

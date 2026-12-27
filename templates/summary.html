@@ -10,10 +10,12 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='summary.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='messages.css') }}">
 </head>
 <body>
     <div class="summary-container">
         <h2>Weekly Summary</h2>
+        {% with forms = [] %}{% include '_messages.html' %}{% endwith %}
 
         <!-- Emotion Statistics -->
         <div class="statistics-section">

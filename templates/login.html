@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='messages.css') }}">
 </head>
 <body>
     <div class="login-container">
@@ -29,19 +30,7 @@
                 <p><a href="{{ url_for('forgot_password') }}">Forgot Password?</a></p>
             </div>
             <!-- Flash Messages -->
-            {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
-                    {% for category, message in messages %}
-                        {% if message == "Invalid email or password. Please try again." or 
-                              message == "Password reset successfully! Please login with your new password." or 
-                              message == "You have been logged out." %}
-                            <div class="alert alert-{{ category }}">
-                                {{ message }}
-                            </div>
-                        {% endif %}
-                    {% endfor %}
-                {% endif %}
-            {% endwith %}
+            {% with forms = [form] %}{% include '_messages.html' %}{% endwith %}
         </div>
     </div>
 </body>

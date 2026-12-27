@@ -6,10 +6,12 @@
     <title>Account Management</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='account.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='messages.css') }}">
 </head>
 <body>
     <div class="account-container">
         <h2>Account Management</h2>
+        {% with forms = [change_email_form, change_password_form] %}{% include '_messages.html' %}{% endwith %}
         
         <!-- Change Email Form -->
         <div class="form-section">

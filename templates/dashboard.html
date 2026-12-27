@@ -6,6 +6,7 @@
     <title>Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='messages.css') }}">
 </head>
 <body>
     <div class="dashboard-container">
@@ -26,6 +27,7 @@
         <!-- Main Content -->
         <div class="dashboard-content">
             <h2>Welcome to the Dashboard!</h2>
+            {% with forms = [] %}{% include '_messages.html' %}{% endwith %}
             <p class="subtitle">Track and manage your emotions with ease.</p>
 
             <!-- Website Details -->

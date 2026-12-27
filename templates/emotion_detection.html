@@ -138,7 +138,7 @@
 
         fetch('/detect_emotion', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token() }}' },
             body: JSON.stringify({ image: capturedImage })  // Send captured image as Base64 string
         })
         .then(response => response.json())

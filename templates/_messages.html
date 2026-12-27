@@ -1,0 +1,10 @@
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<div class="alert alert-{{ category }}">{{ message }}</div>
+{% endfor %}
+{% for form in forms %}
+{% for field in form if field.errors %}
+{% for error in field.errors %}
+<div class="alert alert-danger">{{ field.label.text }}: {{ error }}</div>
+{% endfor %}
+{% endfor %}
+{% endfor %}

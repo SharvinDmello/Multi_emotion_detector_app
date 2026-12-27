@@ -6,12 +6,14 @@
     <title>Register</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='messages.css') }}">
 </head>
 <body>
     <div class="register-container">
         <div class="register-box">
             <h2>Create Your Account</h2>
             <p class="subtitle">Join us to get started</p>
+            {% with forms = [form] %}{% include '_messages.html' %}{% endwith %}
             <form method="POST" action="{{ url_for('register') }}">
                 {{ form.hidden_tag() }}
                 <div class="form-grid">

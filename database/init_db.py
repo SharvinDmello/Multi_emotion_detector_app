@@ -71,3 +71,11 @@ class UserActivity(db.Model):
     activity_type = db.Column(db.String(50), nullable=False)
     activity_time = db.Column(db.DateTime, default=db.func.current_timestamp())
     details = db.Column(db.String(200))  # Additional details about the activity
+
+# Define the Password Reset table (one pending OTP per user)
+class PasswordReset(db.Model):
+    __tablename__ = 'password_resets'
+    user_id = db.Column(db.Integer, db.ForeignKey('users.user_id'), primary_key=True)
+    otp_hash = db.Column(db.String(120), nullable=False)
+    expires_at = db.Column(db.DateTime, nullable=False)
+    attempts = db.Column(db.Integer, nullable=False, default=0)

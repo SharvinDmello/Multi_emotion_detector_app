@@ -115,22 +115,3 @@ body {
 }
 
 /* Flash Messages */
-.alert {
-    padding: 0.75rem;
-    border-radius: 8px;
-    margin-top: 1.5rem;
-    font-size: 0.9rem;
-    text-align: center;
-}
-
-.alert-danger {
-    background: #ffebee;
-    color: #c62828;
-    border: 1px solid #c62828;
-}
-
-.alert-success {
-    background: #e8f5e9;
-    color: #2e7d32;
-    border: 1px solid #2e7d32;
-}

@@ -6,11 +6,13 @@ import base64
 from io import BytesIO
 import os
 
+MODEL_PATH = 'emotion_detection_model.h5'
+
 class EmotionDetector:
     def __init__(self):
         # Load the pre-trained emotion detection model
         # The model is trained to recognize 7 emotions
-        self.model = load_model('emotion_detection_model.h5')
+        self.model = load_model(MODEL_PATH, compile=False)  # Inference only
         
         # Define emotion labels in ALPHABETICAL ORDER as per flow_from_directory
         self.emotion_labels = ['Angry', 'Disgust', 'Fear', 'Happy', 'Neutral', 'Sad', 'Surprise']
@@ -63,7 +65,7 @@ class EmotionDetector:
                     if ',' in image_data:
                         image_data = image_data.split(',')[1]
                     image_bytes = base64.b64decode(image_data)
-                    pil_image = Image.open(BytesIO(image_bytes))
+                    pil_image = Image.open(BytesIO(image_bytes)).convert('RGB')
                     image = np.array(pil_image)
                     image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
                 except Exception as e:
